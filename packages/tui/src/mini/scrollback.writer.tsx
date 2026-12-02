@@ -113,6 +113,26 @@ export function RunEntryContent(props: {
     return next.type === "code" ? next : undefined
   })
   const quote = createMemo(() => props.commit.kind === "reasoning" && props.opts?.mono !== true)
+  const MarkdownBlock = () => (
+    // Mono hooks mutate renderables, so toggling needs a fresh Markdown leaf.
+    <For each={[props.opts?.mono === true]}>
+      {(mono) => (
+        <markdown
+          ref={(renderable: MarkdownRenderable) => {
+            borrowers.push(renderable)
+            if (mono) monoMarkdownRenderable(renderable)
+          }}
+          width="100%"
+          syntaxStyle={syntax()}
+          streaming={streaming()}
+          conceal={!mono}
+          content={markdown()!.content}
+          fg={color()}
+          tableOptions={mono ? monoMarkdownTableOptions : { style: "grid", cellPaddingX: 1 }}
+        />
+      )}
+    </For>
+  )
   const CodeBlock = () => (
     <code
       ref={(node: Renderable) => borrowers.push(node)}
@@ -320,25 +340,17 @@ export function RunEntryContent(props: {
         </box>
       </Match>
       <Match when={markdown()}>
-        {/* Mono hooks mutate renderables, so toggling needs a fresh Markdown leaf. */}
-        <For each={[props.opts?.mono === true]}>
-          {(mono) => (
-            <markdown
-              ref={(renderable: MarkdownRenderable) => {
-                borrowers.push(renderable)
-                if (mono) monoMarkdownRenderable(renderable)
-              }}
-              width="100%"
-              syntaxStyle={syntax()}
-              streaming={streaming()}
-              internalBlockMode="top-level"
-              conceal={!mono}
-              content={markdown()!.content}
-              fg={color()}
-              tableOptions={mono ? monoMarkdownTableOptions : { style: "grid", cellPaddingX: 1 }}
-            />
-          )}
-        </For>
+        <Show when={quote()} fallback={<MarkdownBlock />}>
+          <box
+            width="100%"
+            border={["left"]}
+            customBorderChars={SplitBorder.customBorderChars}
+            borderColor={theme().block.faint}
+            paddingLeft={1}
+          >
+            <MarkdownBlock />
+          </box>
+        </Show>
       </Match>
     </Switch>
   )

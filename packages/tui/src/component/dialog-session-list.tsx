@@ -83,6 +83,7 @@ export function DialogSessionList() {
           limit: 50,
           order: "desc",
           parentID: null,
+          archived: false,
         })
         return {
           query,
@@ -138,8 +139,9 @@ export function DialogSessionList() {
       .list()
       .filter(
         (session) =>
-          allProjects() ||
-          (session.projectID === current?.project.id && session.location.directory === current.directory),
+          session.time.archived === undefined &&
+          (allProjects() ||
+            (session.projectID === current?.project.id && session.location.directory === current.directory)),
       )
     if (!query) return sessions
     return sessions.filter(
@@ -266,6 +268,8 @@ export function DialogSessionList() {
       onLoadMore={loadMore}
       skipFilter={true}
       current={currentSessionID()}
+      focusCurrent={false}
+      preserveSelection
       onFilter={(query) => {
         setFilter(query)
         setSearch(query)
@@ -341,8 +345,11 @@ export function DialogSessionList() {
         {
           command: "session.rename",
           title: "rename",
-          onTrigger: (option: { value: string; title: string }) =>
-            DialogSessionRename.show(dialog, option.value, option.title),
+          onTrigger: (option: { value: string }) => {
+            // The row title may be the delete confirmation prompt, so prefill from the session itself.
+            const session = sessions().find((session) => session.id === option.value)
+            DialogSessionRename.show(dialog, option.value, session && withTimestampedFallback(session))
+          },
         },
       ]}
       footerHints={[
