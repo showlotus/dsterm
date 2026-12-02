@@ -1,4 +1,16 @@
 
+# [0.2.0](https://github.com/showlotus/dsterm/compare/v0.1.4...v0.2.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **cli:** port upstream cwd, npm prefix and install-script fixes ([d4c084d](https://github.com/showlotus/dsterm/commit/d4c084d1bd65432c91f154bb11d4b181bee62eda))
+
+
+### Features
+
+* **tui:** sync TUI stack to upstream opencode v2.4.3 ([b09be44](https://github.com/showlotus/dsterm/commit/b09be447281d7b4d22179d84cf5586f5ee13eb44))
+
 ## [0.1.4](https://github.com/showlotus/dsterm/compare/v0.1.3...v0.1.4) (2026-11-11)
 
 
@@ -17,9 +29,9 @@
 
 ## [0.1.1](https://github.com/showlotus/dsterm/compare/v0.1.0...v0.1.1) (2026-11-10)
 
-## [0.1.0](https://github.com/showlotus/dsterm/compare/v0.1.0-alpha.7...v0.1.0) (2026-11-10)
+# [0.1.0](https://github.com/showlotus/dsterm/compare/v0.1.0-alpha.7...v0.1.0) (2026-11-10)
 
-## [0.1.0-alpha.7](https://github.com/showlotus/dsterm/compare/b712941042807f455a2f9b565652ee9b11cf5341...v0.1.0-alpha.7) (2026-11-10)
+# [0.1.0-alpha.7](https://github.com/showlotus/dsterm/compare/b712941042807f455a2f9b565652ee9b11cf5341...v0.1.0-alpha.7) (2026-11-10)
 
 
 ### Bug Fixes
